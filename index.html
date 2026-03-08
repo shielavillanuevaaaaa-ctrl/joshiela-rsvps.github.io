@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshua & Shiela Wedding RSVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+ margin:0;
+ padding:0;
+ font-family:'Cormorant Garamond', serif;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background-color:#eae4da;
+ background-image: radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+ background-size:6px 6px;
+}
+
+.card{
+ background:#f6f1e7;
+ max-width:520px;
+ width:92%;
+ padding:55px 45px;
+ border:1px solid #cfc7bb;
+ box-shadow:0 15px 40px rgba(0,0,0,0.08);
+ text-align:center;
+}
+
+.names{
+ font-family:'Playfair Display', serif;
+ letter-spacing:6px;
+ font-size:36px;
+ margin-bottom:18px;
+ color:#3e3a36;
+}
+
+.subtitle{
+ font-size:19px;
+ color:#5a554f;
+ margin-bottom:28px;
+ line-height:1.6;
+}
+
+.decor{
+ margin:20px 0 25px 0;
+}
+
+.decor svg{
+ width:160px;
+ opacity:0.7;
+}
+
+.details{
+ font-size:18px;
+ line-height:1.8;
+ margin-bottom:35px;
+ color:#4a453f;
+}
+
+.day{
+ letter-spacing:3px;
+}
+
+.date{
+ font-family:'Playfair Display', serif;
+ font-size:34px;
+ letter-spacing:4px;
+ margin:8px 0;
+}
+
+.location{
+ margin-top:14px;
+ font-size:18px;
+}
+
+form{
+ margin-top:35px;
+ text-align:left;
+}
+
+label{
+ display:block;
+ margin-top:18px;
+ font-size:16px;
+}
+
+input,select{
+ width:100%;
+ padding:12px;
+ margin-top:6px;
+ border:1px solid #bfb6a8;
+ background:#fff;
+ font-family:'Cormorant Garamond', serif;
+ font-size:17px;
+}
+
+button{
+ margin-top:28px;
+ width:100%;
+ padding:14px;
+ border:none;
+ background:#6e6456;
+ color:white;
+ font-size:16px;
+ letter-spacing:1px;
+ cursor:pointer;
+}
+
+button:hover{
+ opacity:0.9;
+}
+
+.success{
+ display:none;
+ margin-top:25px;
+ font-size:18px;
+ text-align:center;
+}
+
+@media (max-width:600px){
+
+.card{
+ padding:40px 28px;
+}
+
+.names{
+ font-size:28px;
+ letter-spacing:4px;
+}
+
+.subtitle{
+ font-size:17px;
+}
+
+.date{
+ font-size:30px;
+}
+
+.details{
+ font-size:17px;
+}
+
+button{
+ font-size:15px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="names">JOSHUA & SHIELA</div>
+
+<div class="subtitle">We invite you to witness our covenant of love before the Lord</div>
+
+<div class="decor">
+
+<svg viewBox="0 0 200 60" fill="none" stroke="#8d8577" stroke-width="2">
+<path d="M5 30 H70" />
+<circle cx="100" cy="30" r="12" />
+<circle cx="114" cy="30" r="12" />
+<path d="M130 30 H195" />
+</svg>
+
+</div>
+
+<div class="details">
+
+<div class="day">FRIDAY</div>
+
+<div class="date">MAY 22</div>
+
+2026 • 01:30 PM
+
+<div class="location">
+The Pavilion at Watergate<br>
+Butuan City
+</div>
+
+</div>
+
+<form id="rsvpForm">
+
+<label>Guest Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>Will you attend?</label>
+<select required>
+<option value="">Select</option>
+<option>Joyfully attending</option>
+<option>Regretfully decline</option>
+</select>
+
+<button type="submit">Submit RSVP</button>
+
+</form>
+
+<div class="success" id="successMsg">
+Thank you for your response. We look forward to celebrating with you.
+</div>
+
+</div>
+
+<script>
+
+const form = document.getElementById('rsvpForm');
+const success = document.getElementById('successMsg');
+
+// REPLACE WITH YOUR GOOGLE APPS SCRIPT URL
+const scriptURL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+form.addEventListener('submit', async function(e){
+
+ e.preventDefault();
+
+ const name = form.querySelector('input').value;
+ const attendance = form.querySelector('select').value;
+
+ const data = {
+  name: name,
+  attendance: attendance
+ };
+
+ try {
+
+  await fetch(scriptURL, {
+   method: 'POST',
+   headers: {
+    'Content-Type': 'application/json'
+   },
+   body: JSON.stringify(data)
+  });
+
+  form.style.display='none';
+  success.style.display='block';
+
+ } catch(error){
+
+  alert("There was an error submitting your RSVP. Please try again.");
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
